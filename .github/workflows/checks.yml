@@ -1,0 +1,47 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the text that is given as first argument.
+jobs:
+  run:
+    name: ${{ matrix.cmd }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd:
+          - test_constants.py
+          - test_angular.py
+          - test_identity.py
+          - test_limit.py
+          - test_rate.py 0.9 1/10 5 10 20 40 60 90 120
+          - test_rate.py 0.6 1/50 5 10 20 40 80 160 260 330
+          - offaxis.py 1/1000 10 20 1e-3 1e-5
+          - test_small.py
+          - test_pairs.py 1
+          - test_pairs.py 2
+          - test_sum.py 1 7
+          - test_sum.py 0.5 10
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy, scipy and python-flint
+        run: python3 -m pip install "numpy>=2,<3" scipy python-flint==0.9.0
+      - name: Run the program
+        run: |
+          ./run_and_check.sh "RESULT PASS" python3 ${{ matrix.cmd }}
