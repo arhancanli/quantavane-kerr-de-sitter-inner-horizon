@@ -1,6 +1,6 @@
 # The quantum stress tensor at the inner horizon of Kerr-de Sitter black holes
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
+**Arhan Canli** (Quantavane). Preprint, version 1.0.1, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
 
 For a free scalar field on a rotating black hole with positive cosmological constant Λ, C. Klein, M. Soltani, M. Casals and S. Hollands ([arXiv:2402.14171](https://arxiv.org/abs/2402.14171)) found a sum over modes, K(θ), for the coefficient of the leading singularity V⁻² of the stress tensor at the inner horizon V = 0, and evaluated it numerically. The paper proves that the terms decay exponentially and that the sum converges if there are no modes with real frequency, that it is positive close to the limit in which the inner and the event horizon merge, and that on the axis it converges and is non-zero for almost all parameters. Given theorems of a preprint of P. Hintz, which is not yet published, it also proves that the sum converges at every angle for field masses 0 ≤ μ² ≤ √2Λ, and that K(θ)/κ₋² is the coefficient of V⁻² for 0 < μ² ≤ √2Λ (V = -exp(-κ₋v), κ₋ the surface gravity of the inner horizon).
 
@@ -23,7 +23,7 @@ If the theorems of [H] were wrong, the statements marked "yes" would be open; th
 ## What it does not say
 - Nothing for one fixed relation between the parameters, such as μ = 0 or μ² = 2Λ/3, away from the limit of Theorem 4; no description of the set where K = 0; no size of the region in Theorem 4; no sign away from it.
 - For μ = 0 the theorems are about the number K, and nothing is said about a state.
-- For curvature coupling ξ ≠ 0 there is only a computation, marked as such. Λ = 0 is not treated.
+- For curvature coupling ξ ≠ 0 there is only a computation, marked as such. Λ = 0 is not treated here. For a massless field on the axis of Kerr see the [later paper](https://github.com/arhancanli/quantavane-kerr-inner-horizon): there the sum over modes converges, is negative near both ends of the spin range and has only finitely many zeros.
 - The background is fixed. We make no statement on back-reaction or on cosmic censorship.
 
 ## An entry in a list of open problems
